@@ -474,7 +474,7 @@
             list.unshift(newBooking);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 
-            bfStatus.textContent = `Booking ${bookingId} received. View it anytime in the Admin Panel.`;
+            bfStatus.textContent = `Booking request ${bookingId} received. Our team will contact you shortly.`;
             bookingForm.reset();
             bfPackage.value = pkg.title;
         });

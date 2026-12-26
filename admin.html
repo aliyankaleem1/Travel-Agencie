@@ -11,6 +11,33 @@
 </head>
 <body>
 
+    <!-- Admin Login Gate -->
+    <div class="login-gate" id="loginGate">
+        <div class="login-card">
+            <div class="login-brand">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                <span>Safar Tours</span>
+            </div>
+            <p class="eyebrow">RESTRICTED ACCESS</p>
+            <h1>Admin Sign In</h1>
+            <form class="login-form" id="loginForm" autocomplete="off">
+                <label class="login-field">
+                    <span>USERNAME</span>
+                    <input type="text" id="loginUser" required placeholder="Enter username">
+                </label>
+                <label class="login-field">
+                    <span>PASSWORD</span>
+                    <input type="password" id="loginPass" required placeholder="Enter password">
+                </label>
+                <p class="login-error" id="loginError" role="alert"></p>
+                <button type="submit" class="btn-solid login-submit">SIGN IN</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-app" id="adminApp" hidden>
     <header class="admin-header">
         <div class="header-left">
             <a href="index.html" class="brand-logo">
@@ -24,7 +51,7 @@
         </div>
         <div class="header-actions">
             <button type="button" class="btn-outline" id="exportCsvBtn">EXPORT CSV</button>
-            <a href="index.html" class="btn-solid">VIEW WEBSITE</a>
+            <button type="button" class="btn-outline" id="logoutBtn">LOG OUT</button>
         </div>
     </header>
 
@@ -114,6 +141,7 @@
                 <p id="detailMessage"></p>
             </div>
         </div>
+    </div>
     </div>
 
     <script src="admin.js"></script>

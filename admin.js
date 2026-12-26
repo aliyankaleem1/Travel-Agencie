@@ -7,6 +7,59 @@
     "use strict";
 
     const STORAGE_KEY = "safar_tours_bookings";
+    const AUTH_KEY = "safar_admin_session";
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS_HASH = "097979f568f1e5c9434f90fac74fe942d790dde0eba5ab4f450910b704f42640";
+
+    const loginGate = document.getElementById("loginGate");
+    const adminApp = document.getElementById("adminApp");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    async function sha256(text) {
+        const data = new TextEncoder().encode(text);
+        const buf = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+    }
+
+    function showApp() {
+        loginGate.hidden = true;
+        adminApp.hidden = false;
+        bookings = loadBookings();
+        render();
+    }
+
+    function showLogin() {
+        sessionStorage.removeItem(AUTH_KEY);
+        adminApp.hidden = true;
+        loginGate.hidden = false;
+        loginForm.reset();
+        loginError.textContent = "";
+    }
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const user = document.getElementById("loginUser").value.trim().toLowerCase();
+            const pass = document.getElementById("loginPass").value;
+            const hash = await sha256(pass);
+
+            if (user === ADMIN_USER && hash === ADMIN_PASS_HASH) {
+                sessionStorage.setItem(AUTH_KEY, "1");
+                loginError.textContent = "";
+                showApp();
+            } else {
+                loginError.textContent = "Invalid username or password.";
+            }
+        });
+    }
+
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", showLogin);
+    }
 
     const SEED_BOOKINGS = [
         {
@@ -268,5 +321,9 @@
         }
     });
 
-    render();
+    if (sessionStorage.getItem(AUTH_KEY) === "1") {
+        showApp();
+    } else {
+        showLogin();
+    }
 })();
