@@ -6,120 +6,174 @@
 (() => {
     "use strict";
 
-    /* ---------- Destinations Data (exact order from video) ---------- */
+    /* ---------- Tour Packages Data (every region with custom pricing) ---------- */
     const DESTINATIONS = [
         {
-            id: "rajasthan",
-            pinLabel: "RAJASTHAN",
-            pinX: 62,
-            pinY: 42,
-            location: "JAIPUR · JODHPUR · JAISALMER",
-            title: "Royal Rajasthan Explorer",
-            duration: "7 Days · 3 Cities",
-            description: "Journey through the land of maharajas — magnificent forts, painted havelis, desert dunes and golden sunsets across royal Rajasthan.",
+            id: "hunza",
+            badge: "BEST SELLER",
+            pinLabel: "HUNZA",
+            pinX: 60,
+            pinY: 36,
+            location: "HUNZA · SKARDU · PASSU",
+            title: "Hunza & Skardu Valley",
+            duration: "7 Days · 6 Nights",
+            price: "PKR 68,000 / person",
+            description: "Snow-dusted Karakoram peaks, Attabad Lake cruises, ancient forts and peaceful mountain stays across Northern Pakistan.",
             rating: "4.9",
-            tags: ["Heritage", "Culture"],
-            image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1400&q=85",
+            tags: ["Mountains", "Family"],
+            image: "https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=1400&q=85",
             highlights: [
-                "Private sunrise walk at Amber Fort & Hawa Mahal",
-                "Boutique heritage palace stays in Jaipur & Jodhpur",
-                "Sunset camel caravan & starlit camp in Jaisalmer",
-                "Curated local culinary trail with historian guide"
+                "Private 4x4 Jeep & executive coaster transfers",
+                "Boutique valley resorts with daily breakfast & dinner",
+                "Attabad Lake boating, Passu Cones & Baltit Fort tour",
+                "Dedicated local mountain tour guide throughout"
+            ]
+        },
+        {
+            id: "dubai",
+            badge: "POPULAR",
+            pinLabel: "DUBAI",
+            pinX: 54,
+            pinY: 44,
+            location: "DUBAI · ABU DHABI",
+            title: "Dubai Luxury Escape",
+            duration: "5 Days · 4 Nights",
+            price: "$690 / PKR 192,000",
+            description: "Soaring skyline views, thrilling desert dune safaris, Marina yacht dining and Grand Mosque sightseeing in one seamless package.",
+            rating: "4.8",
+            tags: ["Luxury", "Shopping"],
+            image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=85",
+            highlights: [
+                "4-star hotel stay near Downtown with daily breakfast",
+                "UAE tourist visa, return airport transfers included",
+                "Desert Safari with BBQ dinner & live cultural show",
+                "Burj Khalifa At The Top & Marina Dhow Cruise"
+            ]
+        },
+        {
+            id: "turkey",
+            badge: "HONEYMOON",
+            pinLabel: "TURKEY",
+            pinX: 51,
+            pinY: 31,
+            location: "ISTANBUL · CAPPADOCIA",
+            title: "Turkey Classic Tour",
+            duration: "7 Days · 6 Nights",
+            price: "$1,150 / PKR 320,000",
+            description: "Historic mosques, Bosphorus sunset cruises, fairy chimneys and sunrise hot-air balloons across Istanbul and Cappadocia.",
+            rating: "4.9",
+            tags: ["Heritage", "Couples"],
+            image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1400&q=85",
+            highlights: [
+                "Boutique cave hotel in Cappadocia & Old City Istanbul stay",
+                "Bosphorus cruise, Hagia Sophia & Grand Bazaar tour",
+                "Domestic flight between Istanbul & Cappadocia",
+                "Guided Red Tour through Göreme Open-Air Museum"
+            ]
+        },
+        {
+            id: "baku",
+            badge: "VALUE TOUR",
+            pinLabel: "BAKU",
+            pinX: 56,
+            pinY: 28,
+            location: "BAKU · GABALA · SHAHDAG",
+            title: "Baku & Shahdag Tour",
+            duration: "5 Days · 4 Nights",
+            price: "$540 / PKR 150,000",
+            description: "Old City cobblestone charm, modern Flame Towers, mountain cable cars and lakeside retreats in Azerbaijan.",
+            rating: "4.8",
+            tags: ["City", "Budget"],
+            image: "https://images.unsplash.com/photo-1616428753232-5d6f5f9e1a36?auto=format&fit=crop&w=1400&q=85",
+            highlights: [
+                "Azerbaijan e-visa processing & return airport pickup",
+                "4-star central Baku hotel with breakfast included",
+                "Full-day Gabala & Shahdag cable car excursion",
+                "Guided Old City, Highland Park & Flame Towers tour"
             ]
         },
         {
             id: "japan",
+            badge: "PREMIUM",
             pinLabel: "JAPAN",
             pinX: 83,
             pinY: 36,
             location: "TOKYO · KYOTO · HAKONE",
             title: "Japan Sakura Journey",
-            duration: "10 Days · 3 Cities",
-            description: "Lantern-lit wooden streets, sacred mountain shrines and timeless tea ceremonies crafted across Japan’s most poetic seasons.",
+            duration: "10 Days · 9 Nights",
+            price: "$2,190 / PKR 610,000",
+            description: "Lantern-lit wooden streets, sacred mountain shrines, Mount Fuji views and timeless tea ceremonies across Japan.",
             rating: "4.9",
             tags: ["Culture", "Food"],
             image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85",
             highlights: [
-                "Evening private stroll through Gion & Yasaka Pagoda",
-                "Traditional ryokan stay with natural onsen in Hakone",
-                "Guided kaiseki tasting & Kyoto matcha ceremony",
-                "Scenic Shinkansen bullet train transfers throughout"
-            ]
-        },
-        {
-            id: "dubai",
-            pinLabel: "DUBAI",
-            pinX: 54,
-            pinY: 44,
-            location: "DUBAI · DESERT",
-            title: "Dubai Luxury Escape",
-            duration: "5 Days · 2 Zones",
-            description: "An unforgettable juxtaposition of soaring skyscrapers and serene desert dunes — thrilling dune safaris and curated skyline views.",
-            rating: "4.8",
-            tags: ["Luxury", "Adventure"],
-            image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=85",
-            highlights: [
-                "Five-star suite overlooking the Downtown skyline",
-                "Private vintage Land Rover desert conservation safari",
-                "Sunset yacht cruise along Dubai Marina & Palm",
-                "Old Dubai souks & curated architectural tour"
+                "Shinkansen bullet train passes between Tokyo & Kyoto",
+                "Traditional ryokan stay with private onsen in Hakone",
+                "Guided Gion evening walk & matcha tea ceremony",
+                "Mount Fuji sightseeing & Lake Ashi scenic cruise"
             ]
         },
         {
             id: "singapore",
+            badge: "FAMILY SPECIAL",
             pinLabel: "SINGAPORE",
             pinX: 73,
             pinY: 57,
-            location: "MARINA BAY · SENTOSA",
-            title: "Singapore City Bliss",
-            duration: "4 Days · 1 City",
-            description: "The Lion City — a harmonious fusion of biophilic architecture, lush sky gardens, vibrant hawker kitchens and serene waterfronts.",
+            location: "KUALA LUMPUR · SINGAPORE",
+            title: "Singapore & Malaysia",
+            duration: "6 Days · 5 Nights",
+            price: "$890 / PKR 248,000",
+            description: "A vibrant twin-country holiday pairing Petronas Towers and Genting Highlands with Marina Bay and Gardens by the Bay.",
             rating: "4.8",
-            tags: ["City", "Family"],
+            tags: ["Family", "City"],
             image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1400&q=85",
             highlights: [
-                "After-hours walk through Gardens by the Bay conservatories",
-                "Michelin-recognized hawker food evening tour",
-                "Heritage walk across Kampong Glam & Chinatown",
-                "Harbourfront luxury stay with Marina Bay views"
+                "Twin-city 4-star stays with daily breakfast included",
+                "Universal Studios Singapore & Sentosa Island tour",
+                "Batu Caves & Genting Highlands cable car day trip",
+                "Luxury coach transfer from KL to Singapore"
+            ]
+        },
+        {
+            id: "bali",
+            badge: "ISLAND ESCAPE",
+            pinLabel: "BALI",
+            pinX: 77,
+            pinY: 67,
+            location: "UBUD · NUSA PENIDA",
+            title: "Bali Island Retreat",
+            duration: "6 Days · 5 Nights",
+            price: "$790 / PKR 220,000",
+            description: "Emerald rice terraces, sacred lake temples, ocean cliffs and private pool villas designed for complete relaxation.",
+            rating: "4.9",
+            tags: ["Wellness", "Beach"],
+            image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85",
+            highlights: [
+                "Private villa in Ubud & beachfront resort in Seminyak",
+                "Full-day Nusa Penida speedboat & island tour",
+                "Tegalalang terraces, Uluwatu Temple & Kecak dance",
+                "Complimentary couples Balinese spa ritual"
             ]
         },
         {
             id: "africa",
+            badge: "SIGNATURE",
             pinLabel: "AFRICA",
             pinX: 46,
             pinY: 62,
             location: "MAASAI MARA · SERENGETI",
             title: "African Safari Magic",
-            duration: "8 Days · 2 Parks",
-            description: "Witness the Great Migration on the sweeping savannahs of East Africa from quiet luxury tented camps under endless night skies.",
+            duration: "8 Days · 7 Nights",
+            price: "$2,450 / PKR 680,000",
+            description: "Witness sweeping savannahs, iconic wildlife migrations and quiet luxury tented camps under endless East African skies.",
             rating: "4.9",
             tags: ["Wildlife", "Nature"],
             image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85",
             highlights: [
-                "Dawn hot-air balloon glide over the Maasai Mara",
-                "Private game drives with master conservation trackers",
-                "Eco-luxury tented lodges with bush dining",
-                "Cultural visit with Maasai community elders"
-            ]
-        },
-        {
-            id: "bali",
-            pinLabel: "BALI",
-            pinX: 77,
-            pinY: 67,
-            location: "UBUD · ULUWATU",
-            title: "Bali Spiritual Retreat",
-            duration: "6 Days · 2 Regions",
-            description: "Emerald rice terraces, sacred lake temples and oceanfront cliff sanctuaries designed for stillness, restoration and wonder.",
-            rating: "4.9",
-            tags: ["Wellness", "Nature"],
-            image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85",
-            highlights: [
-                "Sunrise blessing ceremony at Ulun Danu Beratan Temple",
-                "Private jungle villa stay surrounded by Ubud terraces",
-                "Guided breathwork, sound healing & Balinese spa ritual",
-                "Cliffside sunset dinner overlooking Uluwatu ocean"
+                "Daily private 4x4 game drives with master trackers",
+                "Eco-luxury tented lodges with all meals included",
+                "Optional dawn hot-air balloon safari over the plains",
+                "Guided cultural visit with Maasai community elders"
             ]
         }
     ];
@@ -200,18 +254,21 @@
         card.innerHTML = `
             <div class="dest-card-media">
                 <img src="${d.image}" alt="${d.title}">
-                <span class="dest-badge">BEST SELLER</span>
+                <span class="dest-badge">${d.badge}</span>
             </div>
             <div class="dest-card-body">
                 <p class="dest-loc">${d.location}</p>
                 <h3>${d.title}</h3>
-                <p class="dest-duration">${d.duration}</p>
+                <div class="dest-meta-row">
+                    <p class="dest-duration">${d.duration}</p>
+                    <p class="dest-price">${d.price}</p>
+                </div>
                 <p class="dest-desc">${d.description}</p>
                 <div class="dest-tags">
                     <span class="dest-rating">★ ${d.rating}</span>
                     ${d.tags.map((t) => `<span class="dest-tag">${t}</span>`).join("")}
                 </div>
-                <button type="button" class="dest-btn" data-index="${idx}">READ ME NOW</button>
+                <button type="button" class="dest-btn" data-index="${idx}">VIEW PACKAGE</button>
             </div>
         `;
         destStackEl.appendChild(card);
@@ -240,7 +297,7 @@
 
         bgItems.forEach((el, i) => el.classList.toggle("is-active", i === index));
         pinItems.forEach((el, i) => el.classList.toggle("is-active", i === index));
-        destStackEl.style.transform = `translateY(-${index * 410}px)`;
+        destStackEl.style.transform = `translateY(-${index * 430}px)`;
         destCounterEl.textContent = `${String(index + 1).padStart(2, "0")} / ${String(DESTINATIONS.length).padStart(2, "0")}`;
 
         // Subtle cinematic pan toward active pin
@@ -251,7 +308,7 @@
     }
 
     function scrollToDestinationIndex(index) {
-        const section = document.getElementById("destinations");
+        const section = document.getElementById("packages");
         const maxScroll = section.offsetHeight - window.innerHeight;
         const ratio = index / (DESTINATIONS.length - 1);
         window.scrollTo({
@@ -327,6 +384,7 @@
     const modalMeta = document.getElementById("modalMeta");
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
+    const modalPrice = document.getElementById("modalPrice");
     const modalHighlights = document.getElementById("modalHighlights");
 
     function openModal(idx) {
@@ -335,6 +393,7 @@
         modalImg.alt = d.title;
         modalMeta.textContent = `${d.location}  ·  ${d.duration}`;
         modalTitle.textContent = d.title;
+        modalPrice.textContent = `Starting from ${d.price}`;
         modalDesc.textContent = d.description;
         modalHighlights.innerHTML = d.highlights.map((h) => `<li>${h}</li>`).join("");
         modal.classList.add("is-open");
@@ -364,7 +423,7 @@
     const planeTrack = document.getElementById("planeTrack");
     const editorialSection = document.getElementById("studio");
     const editorialTrack = document.getElementById("editorialTrack");
-    const destSection = document.getElementById("destinations");
+    const destSection = document.getElementById("packages");
     const waterfallSection = document.querySelector(".waterfall-section");
     const waterfallBg = document.getElementById("waterfallBg");
     const themedSections = Array.from(document.querySelectorAll("[data-theme]"));
