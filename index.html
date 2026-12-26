@@ -3,275 +3,368 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Safar Travel Agency - Explore The World</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <!-- Custom CSS -->
+    <title>GoflyGenix — Where Every Journey Becomes a Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-loading">
 
-    <!-- Header / Navbar -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <i class="fa-solid fa-plane-departure"></i> Safar<span>Travels</span>
-            </a>
-            <nav class="nav-links">
-                <a href="#home" class="active">Home</a>
-                <a href="#destinations">Destinations</a>
-                <a href="#packages">Packages</a>
-                <a href="#services">Services</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <a href="#contact" class="btn btn-primary open-booking-modal" data-destination="Custom Package" data-price="Custom Quote" data-duration="Flexible">Book Now</a>
+    <!-- Cinematic Preloader (00:00 - 00:03) -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <div class="preloader-line preloader-line-top">
+                <span class="preloader-word">EVERY</span>
+                <span class="preloader-window" id="preloaderWindow">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80" alt="" class="preloader-img is-active">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80" alt="" class="preloader-img">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85" alt="" class="preloader-img">
+                </span>
+                <span class="preloader-word">JOURNEY</span>
+            </div>
+            <div class="preloader-line preloader-line-bottom">
+                <span class="preloader-word">BECOMES A STORY</span>
+            </div>
         </div>
+    </div>
+
+    <!-- Fixed Minimal Header -->
+    <header class="site-header" id="siteHeader">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuOverlay">
+            <span class="menu-bars" aria-hidden="true">
+                <i></i>
+                <i></i>
+            </span>
+            <span class="menu-label" id="menuLabel">MENU</span>
+        </button>
+
+        <a href="#about" class="brand-logo" aria-label="GoflyGenix Home">
+            <svg class="brand-mark" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+            <span class="brand-text">GoflyGenix</span>
+        </a>
+
+        <a href="#destinations" class="header-cta">VIEW THE MAP</a>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-overlay"></div>
-        <div class="container hero-content">
-            <h1>Duniya Ki Khoobsurat Jaghein Explore Karein</h1>
-            <p>Apne khawabon ki manzil tak pohnchein hamare behtareen aur saste travel packages ke sath.</p>
-            
-            <!-- Quick Search Bar -->
-            <form class="booking-search-box" id="heroSearchForm">
-                <div class="input-group">
-                    <label><i class="fa-solid fa-location-dot"></i> Destination</label>
-                    <input type="text" id="searchDestination" placeholder="Kahan jana chahte hain?">
-                </div>
-                <div class="input-group">
-                    <label><i class="fa-solid fa-calendar-days"></i> Departure Date</label>
-                    <input type="date" id="searchDate">
-                </div>
-                <div class="input-group">
-                    <label><i class="fa-solid fa-user-group"></i> Guests</label>
-                    <select id="searchGuests">
-                        <option>1 Person</option>
-                        <option>2 Persons</option>
-                        <option>3 - 5 Persons</option>
-                        <option>Family (5+)</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn btn-search" id="heroSearchBtn">
-                    <i class="fa-solid fa-magnifying-glass"></i> Search
-                </button>
-            </form>
+    <!-- Full-Screen Chapter Menu Overlay (00:06) -->
+    <nav class="menu-overlay" id="menuOverlay" aria-hidden="true">
+        <div class="menu-overlay-inner">
+            <ul class="menu-list">
+                <li>
+                    <a href="#about" class="menu-link" data-menu-close>
+                        <span class="menu-chapter">CHAPTER 01</span>
+                        <span class="menu-title">ABOUT</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#studio" class="menu-link" data-menu-close>
+                        <span class="menu-chapter">CHAPTER 02</span>
+                        <span class="menu-title">THE STUDIO</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#destinations" class="menu-link" data-menu-close>
+                        <span class="menu-chapter">CHAPTER 03</span>
+                        <span class="menu-title">DESTINATIONS</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact" class="menu-link" data-menu-close>
+                        <span class="menu-chapter">CHAPTER 04</span>
+                        <span class="menu-title">CONTACT</span>
+                    </a>
+                </li>
+            </ul>
         </div>
-    </section>
+    </nav>
 
-    <!-- Popular Destinations Section -->
-    <section class="section" id="destinations">
-        <div class="container">
-            <div class="section-title">
-                <h2>Mashhoor Destinations</h2>
-                <p>Top trending tourism spots jo log sab se zyada pasand karte hain</p>
+    <main>
+        <!-- Hero Section (00:03 - 00:08) -->
+        <section class="hero" id="about">
+            <div class="hero-media">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85" alt="Calm alpine lake with wooden rowboat beneath dramatic mountain peaks" class="hero-bg" id="heroBg">
+                <div class="hero-vignette"></div>
             </div>
-            <div class="grid grid-3">
-                <!-- Card 1 -->
-                <div class="card destination-card">
-                    <div class="card-img">
-                        <img src="https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=600&q=80" alt="Northern Pakistan">
-                        <span class="badge">PKR 45,000</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>Hunza & Skardu Valley</h3>
-                        <p class="rating"><i class="fa-solid fa-star"></i> 4.9 (150 reviews)</p>
-                        <p>Kashmir aur Gilgit-Baltistan ke dilkash paharon ka pur-sukoon safar.</p>
-                        <div class="card-footer">
-                            <span><i class="fa-solid fa-clock"></i> 7 Days</span>
-                            <button type="button" class="btn-link open-booking-modal" data-destination="Hunza & Skardu Valley" data-price="PKR 45,000" data-duration="7 Days">Book Now <i class="fa-solid fa-arrow-right"></i></button>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span>WHERE EVERY JOURNEY</span>
+                    <span>BECOMES A STORY</span>
+                </h1>
+            </div>
+            <a href="#planeTransition" class="hero-scroll-btn" aria-label="Scroll down">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M12 5v14M7 14l5 5 5-5"/>
+                </svg>
+            </a>
+        </section>
+
+        <!-- Scroll-Driven Airplane Transition Band (00:08 - 00:12) -->
+        <section class="plane-transition" id="planeTransition" data-theme="light">
+            <div class="plane-sticky">
+                <div class="plane-sky-glow"></div>
+                <div class="plane-track" id="planeTrack">
+                    <img src="assets/plane.jpg" alt="Commercial passenger airplane gliding across the sky" class="plane-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Editorial Horizontal Scroll Showcase (00:13 - 00:30) -->
+        <section class="editorial-scroll" id="studio" data-theme="light">
+            <div class="editorial-sticky">
+                <div class="editorial-track" id="editorialTrack">
+
+                    <!-- Panel 1: Across Six Continents (00:13) -->
+                    <div class="ed-panel ed-panel-continents">
+                        <p class="eyebrow">ACROSS SIX CONTINENTS</p>
+                        <div class="triptych">
+                            <figure class="triptych-item triptych-left">
+                                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=85" alt="Wooden boat facing misty mountain lake">
+                            </figure>
+                            <figure class="triptych-item triptych-center">
+                                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85" alt="Coastal cliffside village at twilight">
+                            </figure>
+                            <figure class="triptych-item triptych-right">
+                                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85" alt="Traditional Kyoto street and pagoda at dusk">
+                            </figure>
                         </div>
                     </div>
-                </div>
 
-                <!-- Card 2 -->
-                <div class="card destination-card">
-                    <div class="card-img">
-                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai">
-                        <span class="badge">$650</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>Dubai, UAE</h3>
-                        <p class="rating"><i class="fa-solid fa-star"></i> 4.8 (320 reviews)</p>
-                        <p>Burj Khalifa, Desert Safari, Luxury shopping aur shandar nightlife.</p>
-                        <div class="card-footer">
-                            <span><i class="fa-solid fa-clock"></i> 5 Days</span>
-                            <button type="button" class="btn-link open-booking-modal" data-destination="Dubai, UAE" data-price="$650" data-duration="5 Days">Book Now <i class="fa-solid fa-arrow-right"></i></button>
+                    <!-- Panel 2: Curated Journeys Manifesto + Staggered Photos (00:14 - 00:17) -->
+                    <div class="ed-panel ed-panel-manifesto">
+                        <div class="manifesto-text">
+                            <h2>
+                                CURATED JOURNEYS<br>
+                                ACROSS CULTURES,<br>
+                                LANDSCAPES &amp;<br>
+                                LEGENDS.<br>
+                                FOR THE CURIOUS,<br>
+                                THE REVERENT.
+                            </h2>
+                        </div>
+                        <div class="manifesto-photos">
+                            <figure class="manifesto-photo mp-train">
+                                <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=85" alt="Scenic railway viaduct through lush valley">
+                            </figure>
+                            <figure class="manifesto-photo mp-temple">
+                                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85" alt="Sacred Bali temple mirrored on calm lake">
+                            </figure>
                         </div>
                     </div>
-                </div>
 
-                <!-- Card 3 -->
-                <div class="card destination-card">
-                    <div class="card-img">
-                        <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80" alt="Turkey">
-                        <span class="badge">$850</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>Istanbul, Turkey</h3>
-                        <p class="rating"><i class="fa-solid fa-star"></i> 4.9 (210 reviews)</p>
-                        <p>Tareekhi masajid, Bosphorus cruise aur Turkish culture ka lutf uthayein.</p>
-                        <div class="card-footer">
-                            <span><i class="fa-solid fa-clock"></i> 6 Days</span>
-                            <button type="button" class="btn-link open-booking-modal" data-destination="Istanbul, Turkey" data-price="$850" data-duration="6 Days">Book Now <i class="fa-solid fa-arrow-right"></i></button>
+                    <!-- Panel 3: Studio Quote with Vintage Stamps (00:18 - 00:24) -->
+                    <div class="ed-panel ed-panel-quote">
+                        <div class="quote-stamps" aria-hidden="true">
+                            <div class="stamp stamp-palm">
+                                <svg viewBox="0 0 80 80" width="44" height="44" fill="currentColor">
+                                    <path d="M40 68h-4c1-12 2-24 0-34-4-2-9-1-14 2 2-6 7-10 14-10-4-4-10-6-16-4 4-6 12-8 19-4 2-6 8-9 15-8-5 3-9 7-10 12 7-2 14 0 18 5-6-1-12 0-17 4 5 2 9 6 11 11-5-3-10-5-15-5 2 10 1 22-1 31z"/>
+                                </svg>
+                            </div>
+                            <div class="stamp stamp-plane">
+                                <svg viewBox="0 0 64 64" width="38" height="38" fill="currentColor">
+                                    <path d="M56 14L44 26l4 20-5 5-9-16-10 10 1 7-4 4-4-9-9-4 4-4 7 1 10-10L13 21l5-5 20 4L50 8c2-2 6-2 8 0s0 4-2 6z"/>
+                                </svg>
+                            </div>
+                            <div class="postmark">
+                                <span>SAN FRANCISCO</span>
+                                <span class="postmark-dot">✈</span>
+                                <span>EST. 2018</span>
+                            </div>
+                        </div>
+
+                        <div class="quote-content">
+                            <p class="eyebrow">THE STUDIO</p>
+                            <blockquote>
+                                FROM THE FIRST CALL TO THE FINAL FAREWELL, GOFLYGENIX HANDLED EVERY DETAIL. OUR SMALL GROUP FELT LIKE FAMILY, THE GUIDES SHARED STORIES NO GUIDEBOOK HAS, AND EVERY MORNING BROUGHT SOMETHING WE’LL NEVER FORGET.
+                            </blockquote>
+                            <cite>Priya Nair &mdash; Traveller, Royal Rajasthan Explorer, 2025</cite>
+                            <span class="quote-brand">GOFLYGENIX</span>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Services Section -->
-    <section class="section bg-light" id="services">
-        <div class="container">
-            <div class="section-title">
-                <h2>Hamari Khidmaat (Services)</h2>
-                <p>Aapke safar ko aasan aur pur-lutf banane ke liye mukammal sahuliyat</p>
-            </div>
-            <div class="grid grid-4">
-                <div class="service-box">
-                    <div class="icon-circle"><i class="fa-solid fa-plane"></i></div>
-                    <h3>Air Ticket Booking</h3>
-                    <p>Tamam domestic aur international airlines ke saste tickets.</p>
-                </div>
-                <div class="service-box">
-                    <div class="icon-circle"><i class="fa-solid fa-hotel"></i></div>
-                    <h3>Hotel Reservation</h3>
-                    <p>Luxury 5-star se le kar budget hotels ki asaan booking.</p>
-                </div>
-                <div class="service-box">
-                    <div class="icon-circle"><i class="fa-solid fa-passport"></i></div>
-                    <h3>Visa Consultancy</h3>
-                    <p>Tourist visa aur visit visa ki fast aur reliable processing.</p>
-                </div>
-                <div class="service-box">
-                    <div class="icon-circle"><i class="fa-solid fa-kaaba"></i></div>
-                    <h3>Umrah & Hajj Packages</h3>
-                    <p>VIP aur economy Umrah packages hotel aur transport ke sath.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <!-- Panel 4: Journeys That Feel Like Home + Venice Photo (00:25 - 00:26) -->
+                    <div class="ed-panel ed-panel-home">
+                        <div class="home-copy">
+                            <h3>JOURNEYS<br>THAT<br>FEEL<br>LIKE HOME</h3>
+                            <div class="home-stamps" aria-hidden="true">
+                                <div class="stamp stamp-palm stamp-sm">
+                                    <svg viewBox="0 0 80 80" width="30" height="30" fill="currentColor">
+                                        <path d="M40 68h-4c1-12 2-24 0-34-4-2-9-1-14 2 2-6 7-10 14-10-4-4-10-6-16-4 4-6 12-8 19-4 2-6 8-9 15-8-5 3-9 7-10 12 7-2 14 0 18 5-6-1-12 0-17 4 5 2 9 6 11 11-5-3-10-5-15-5 2 10 1 22-1 31z"/>
+                                    </svg>
+                                </div>
+                                <div class="stamp stamp-plane stamp-sm">
+                                    <svg viewBox="0 0 64 64" width="28" height="28" fill="currentColor">
+                                        <path d="M56 14L44 26l4 20-5 5-9-16-10 10 1 7-4 4-4-9-9-4 4-4 7 1 10-10L13 21l5-5 20 4L50 8c2-2 6-2 8 0s0 4-2 6z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <figure class="home-photo">
+                            <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1200&q=85" alt="Grand Canal and historic bridge in Venice">
+                        </figure>
+                    </div>
 
-    <!-- Why Choose Us -->
-    <section class="section" id="about">
-        <div class="container">
-            <div class="about-wrapper">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80" alt="Travelers">
-                </div>
-                <div class="about-text">
-                    <h2>Humein Kyun Muntakhib Karein?</h2>
-                    <p>Hum pichlay 10 saalon se musafiron ko behtareen safri sahuliyat faraham kar rahe hain. Hamara maqsad aap ke safar ko mehfooz aur yaadgar banana hai.</p>
-                    <ul class="features-list">
-                        <li><i class="fa-solid fa-circle-check"></i> 100% Mehfooz aur Certified Travel Agency</li>
-                        <li><i class="fa-solid fa-circle-check"></i> 24/7 Customer Support aur Rahnumai</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Munasib Qeematein (Best Price Guarantee)</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Customized Family & Honeymoon Packages</li>
-                    </ul>
-                    <button type="button" class="btn btn-primary open-callback-modal">Hamare Sath Rabta Karein</button>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <!-- Panel 5: Stats + Circular View The Map Button (00:26 - 00:27) -->
+                    <div class="ed-panel ed-panel-stats">
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <strong>40+</strong>
+                                <span>Destinations across 6 continents</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>12,000+</strong>
+                                <span>Travellers guided since 2018</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>4.9<em class="star-mark">★</em></strong>
+                                <span>Verified rating &middot; 1,800+ reviews</span>
+                            </div>
+                        </div>
+                        <a href="#destinations" class="circle-map-btn">
+                            <span class="circle-btn-text">VIEW THE MAP</span>
+                        </a>
+                    </div>
 
-    <!-- Contact / Inquiry Section -->
-    <section class="section bg-light" id="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2>Rabta Karein (Contact Us)</h2>
-                <p>Koi sawal hai ya booking karwani hai? Form fill karein, hum foran rabta karenge.</p>
-            </div>
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h3>Contact Information</h3>
-                    <p>Hum se direct call ya WhatsApp par bhi rabta kar sakte hain.</p>
-                    <div class="info-item">
-                        <i class="fa-solid fa-phone"></i>
-                        <span>+92 300 1234567</span>
+                    <!-- Panel 6: Why Choose GoflyGenix (00:28 - 00:30) -->
+                    <div class="ed-panel ed-panel-why">
+                        <div class="why-header">
+                            <p class="eyebrow">WHY US</p>
+                            <h2>WHY CHOOSE<br>GOFLYGENIX</h2>
+                            <p class="why-sub">We go beyond ordinary travel to create extraordinary experiences.</p>
+                        </div>
+                        <div class="why-grid">
+                            <div class="why-item">
+                                <span class="why-num">01</span>
+                                <h4>EXPERT GUIDES</h4>
+                                <p>Local experts who bring destinations to life with authentic stories and insider knowledge.</p>
+                            </div>
+                            <div class="why-item">
+                                <span class="why-num">02</span>
+                                <h4>SAFE TRAVEL</h4>
+                                <p>Fully vetted accommodations, 24/7 support and comprehensive safety protocols.</p>
+                            </div>
+                            <div class="why-item">
+                                <span class="why-num">03</span>
+                                <h4>BEST PRICES</h4>
+                                <p>Competitive pricing with no hidden fees &mdash; a best value guarantee on every journey.</p>
+                            </div>
+                            <div class="why-item">
+                                <span class="why-num">04</span>
+                                <h4>ECO-CONSCIOUS</h4>
+                                <p>We offset each tour’s carbon footprint and partner with local eco-lodges.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span>info@safartravels.com</span>
-                    </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-map-pin"></i>
-                        <span>Main Boulevard, Gulberg III, Lahore, Pakistan</span>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-row">
-                        <input type="text" id="contactName" placeholder="Aap Ka Naam" required>
-                        <input type="email" id="contactEmail" placeholder="Email Address" required>
-                    </div>
-                    <div class="form-row">
-                        <input type="tel" id="contactPhone" placeholder="Phone / WhatsApp Number" required>
-                        <input type="text" id="contactDestination" placeholder="Preferred Destination">
-                    </div>
-                    <textarea rows="4" id="contactMessage" placeholder="Apna Paigham ya Enquiry Likhein..."></textarea>
-                    <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-col">
-                <a href="#" class="logo footer-logo">
-                    <i class="fa-solid fa-plane-departure"></i> Safar<span>Travels</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Dark Dotted World Map & Destinations Showcase (00:31 - 00:43) -->
+        <section class="destinations-section" id="destinations" data-theme="dark">
+            <div class="destinations-sticky">
+                <!-- Crossfading destination background photos -->
+                <div class="dest-bgs" id="destBgs" aria-hidden="true"></div>
+                <div class="dest-overlay"></div>
+
+                <!-- Dotted World Map Layer -->
+                <div class="world-map-wrap" id="worldMapWrap">
+                    <canvas id="worldMapCanvas"></canvas>
+                    <div class="map-pins" id="mapPins"></div>
+                </div>
+
+                <!-- Sliding Left Destination Card Column -->
+                <div class="dest-card-viewport">
+                    <div class="dest-card-stack" id="destCardStack"></div>
+                </div>
+
+                <div class="dest-scroll-hint">
+                    <span>SCROLL TO EXPLORE</span>
+                    <span class="dest-counter" id="destCounter">01 / 06</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waterfall Closing CTA Section (00:44 - 00:46) -->
+        <section class="waterfall-section" data-theme="dark">
+            <div class="waterfall-media">
+                <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1800&q=85" alt="Dramatic waterfall cascading into misty valley" class="waterfall-bg" id="waterfallBg">
+                <div class="waterfall-vignette"></div>
+            </div>
+            <div class="waterfall-content">
+                <h2>
+                    <span>EXPLORE NEW</span>
+                    <span>CREATE NEW STORIES</span>
+                </h2>
+                <p>From quiet hills to sacred coastlines &mdash; let us be your compass somewhere new to remember.</p>
+                <a href="#destinations" class="circle-map-btn circle-map-btn-light">
+                    <span class="circle-btn-text">VIEW THE MAP</span>
                 </a>
-                <p>Aapka qabil-e-aitimad travel partner. Duniya ghoomein be-fikar hokar.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact / Dark Footer Section (00:47 - 00:53) -->
+    <footer class="site-footer" id="contact" data-theme="dark">
+        <div class="footer-inner">
+            <h2 class="footer-heading">
+                <span>LET’S MAKE THINGS</span>
+                <span>HAPPEN</span>
+                <span>CONTACT US</span>
+            </h2>
+            <p class="footer-sub">
+                Tell us where you want to go and how you like to travel. We’ll craft an itinerary around your pace, your interests, and your budget.
+            </p>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="footer-info">
+                <p class="footer-info-title">CONTACT INFO</p>
+                <p>GOFLYGENIX VOYAGES PRIVATE LIMITED</p>
+                <p>NO. 41, FOUNDERS ENCLAVE, Lavelle Road, Bengaluru</p>
+                <p>560001, India</p>
+                <p><a href="tel:+919820048217">+91 98200 48217</a></p>
+                <p><a href="mailto:hello@goflygenix.com">HELLO@GOFLYGENIX.COM</a></p>
+            </div>
+
+            <div class="footer-legal">
+                <p>&copy; 2026 GOFLYGENIX. ALL RIGHTS RESERVED.</p>
+                <div class="legal-links">
+                    <a href="#">PRIVACY POLICY</a>
+                    <a href="#">TERMS OF SERVICE</a>
                 </div>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#destinations">Destinations</a></li>
-                    <li><a href="#packages">Tour Packages</a></li>
-                    <li><a href="#services">Our Services</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Support</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                    <li><a href="#">Refund Policy</a></li>
-                    <li><a href="#contact">Help Center</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 Safar Travels Agency. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Interactive Popup Modal -->
-    <div class="modal-overlay" id="popupModal" aria-hidden="true" role="dialog" aria-modal="true">
-        <div class="modal-dialog">
-            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close popup">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="modal-content" id="modalContent"></div>
+    <!-- Minimal Destination Detail Modal (triggered by READ ME NOW) -->
+    <div class="dest-modal" id="destModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="dest-modal-backdrop" id="modalBackdrop"></div>
+        <div class="dest-modal-panel">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+            <div class="modal-media">
+                <img id="modalImg" src="" alt="">
+            </div>
+            <div class="modal-body">
+                <p class="eyebrow" id="modalMeta"></p>
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc" class="modal-desc"></p>
+                <ul id="modalHighlights" class="modal-highlights"></ul>
+                <a href="#contact" class="modal-cta" id="modalInquire">INQUIRE FOR THIS JOURNEY</a>
+            </div>
         </div>
     </div>
 
-    <!-- Custom JS -->
     <script src="script.js"></script>
 </body>
 </html>
