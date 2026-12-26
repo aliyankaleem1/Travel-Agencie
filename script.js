@@ -386,8 +386,10 @@
     const modalDesc = document.getElementById("modalDesc");
     const modalPrice = document.getElementById("modalPrice");
     const modalHighlights = document.getElementById("modalHighlights");
+    let currentModalIdx = 0;
 
     function openModal(idx) {
+        currentModalIdx = idx;
         const d = DESTINATIONS[idx];
         modalImg.src = d.image;
         modalImg.alt = d.title;
@@ -414,7 +416,69 @@
 
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("modalBackdrop").addEventListener("click", closeModal);
-    document.getElementById("modalInquire").addEventListener("click", closeModal);
+    document.getElementById("modalInquire").addEventListener("click", () => {
+        const pkgSelect = document.getElementById("bfPackage");
+        if (pkgSelect && DESTINATIONS[currentModalIdx]) {
+            pkgSelect.value = DESTINATIONS[currentModalIdx].title;
+        }
+        closeModal();
+    });
+
+    /* ---------- Booking Form -> localStorage (syncs with admin.html) ---------- */
+    const STORAGE_KEY = "safar_tours_bookings";
+    const bfPackage = document.getElementById("bfPackage");
+    const bookingForm = document.getElementById("bookingForm");
+    const bfStatus = document.getElementById("bfStatus");
+
+    if (bfPackage) {
+        DESTINATIONS.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d.title;
+            opt.textContent = `${d.title} — ${d.price}`;
+            bfPackage.appendChild(opt);
+        });
+    }
+
+    if (bookingForm) {
+        bookingForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const selectedTitle = bfPackage.value;
+            const pkg = DESTINATIONS.find((d) => d.title === selectedTitle) || DESTINATIONS[0];
+
+            let list = [];
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                list = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(list)) list = [];
+            } catch {
+                list = [];
+            }
+
+            const nextNum = 1001 + list.length + Math.floor(Math.random() * 1);
+            const bookingId = `ST-${Math.max(nextNum, ...list.map((b) => parseInt(String(b.id).replace(/\D/g, ""), 10) || 1000)) + 1}`;
+
+            const newBooking = {
+                id: bookingId,
+                name: document.getElementById("bfName").value.trim(),
+                phone: document.getElementById("bfPhone").value.trim(),
+                email: document.getElementById("bfEmail").value.trim(),
+                packageName: pkg.title,
+                price: pkg.price,
+                date: document.getElementById("bfDate").value,
+                guests: Number(document.getElementById("bfGuests").value) || 1,
+                status: "Pending",
+                message: document.getElementById("bfMessage").value.trim(),
+                createdAt: new Date().toISOString()
+            };
+
+            list.unshift(newBooking);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+            bfStatus.textContent = `Booking ${bookingId} received. View it anytime in the Admin Panel.`;
+            bookingForm.reset();
+            bfPackage.value = pkg.title;
+        });
+    }
 
     /* ---------- Smooth Scroll Choreography Loop ---------- */
     const header = document.getElementById("siteHeader");

@@ -317,6 +317,45 @@
             <p class="footer-sub">
                 Share your destination, travel dates, and group size. Our tour specialists will send a tailored itinerary and exact quote within hours.
             </p>
+
+            <!-- Tour Booking Form (syncs directly with admin.html) -->
+            <form class="booking-form" id="bookingForm">
+                <div class="booking-grid">
+                    <label class="bf-field">
+                        <span>FULL NAME</span>
+                        <input type="text" id="bfName" required placeholder="Your full name">
+                    </label>
+                    <label class="bf-field">
+                        <span>PHONE / WHATSAPP</span>
+                        <input type="tel" id="bfPhone" required placeholder="+92 300 0000000">
+                    </label>
+                    <label class="bf-field">
+                        <span>EMAIL</span>
+                        <input type="email" id="bfEmail" required placeholder="you@example.com">
+                    </label>
+                    <label class="bf-field">
+                        <span>SELECT PACKAGE</span>
+                        <select id="bfPackage" required></select>
+                    </label>
+                    <label class="bf-field">
+                        <span>DEPARTURE DATE</span>
+                        <input type="date" id="bfDate" required>
+                    </label>
+                    <label class="bf-field">
+                        <span>TRAVELLERS</span>
+                        <input type="number" id="bfGuests" min="1" max="50" value="2" required>
+                    </label>
+                </div>
+                <label class="bf-field bf-full">
+                    <span>NOTES / REQUESTS (OPTIONAL)</span>
+                    <textarea id="bfMessage" rows="2" placeholder="Hotel preference, flight city, or special requests..."></textarea>
+                </label>
+                <div class="bf-actions">
+                    <button type="submit" class="bf-submit">CONFIRM BOOKING REQUEST</button>
+                    <p class="bf-status" id="bfStatus" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+
             <div class="footer-socials">
                 <a href="#" aria-label="Facebook">f</a>
                 <a href="#" aria-label="Instagram">
@@ -342,6 +381,7 @@
                 <div class="legal-links">
                     <a href="#">PRIVACY POLICY</a>
                     <a href="#">TERMS OF SERVICE</a>
+                    <a href="admin.html">ADMIN PANEL</a>
                 </div>
             </div>
         </div>

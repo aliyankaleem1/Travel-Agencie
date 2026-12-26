@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Safar Tours &amp; Travels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <div class="header-left">
+            <a href="index.html" class="brand-logo">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                <span>Safar Tours</span>
+            </a>
+            <span class="header-divider"></span>
+            <span class="header-tag">ADMIN PANEL</span>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="btn-outline" id="exportCsvBtn">EXPORT CSV</button>
+            <a href="index.html" class="btn-solid">VIEW WEBSITE</a>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <section class="page-head">
+            <div>
+                <p class="eyebrow">BOOKING MANAGEMENT</p>
+                <h1>All Tour Bookings</h1>
+            </div>
+            <p class="storage-note">
+                Synced with browser storage. Bookings submitted on the website appear here instantly.
+            </p>
+        </section>
+
+        <!-- Summary KPI Row -->
+        <section class="kpi-grid" aria-label="Booking summary">
+            <div class="kpi-card">
+                <span class="kpi-label">TOTAL BOOKINGS</span>
+                <strong class="kpi-value" id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">PENDING</span>
+                <strong class="kpi-value kpi-pending" id="kpiPending">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">CONFIRMED</span>
+                <strong class="kpi-value kpi-confirmed" id="kpiConfirmed">0</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">TOTAL TRAVELLERS</span>
+                <strong class="kpi-value" id="kpiTravellers">0</strong>
+            </div>
+        </section>
+
+        <!-- Search & Status Filters -->
+        <section class="toolbar">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="M20 20l-4-4"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search by name, ID, phone, email, or package...">
+            </div>
+
+            <div class="filter-pills" id="filterPills">
+                <button type="button" class="filter-pill is-active" data-status="All">All</button>
+                <button type="button" class="filter-pill" data-status="Pending">Pending</button>
+                <button type="button" class="filter-pill" data-status="Confirmed">Confirmed</button>
+                <button type="button" class="filter-pill" data-status="Cancelled">Cancelled</button>
+            </div>
+        </section>
+
+        <!-- Bookings Table -->
+        <section class="table-wrap">
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>CLIENT</th>
+                        <th>PACKAGE</th>
+                        <th>DEPARTURE</th>
+                        <th>GUESTS</th>
+                        <th>STATUS</th>
+                        <th class="col-actions">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsBody"></tbody>
+            </table>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <p>No bookings match your current filter.</p>
+                <button type="button" class="btn-outline" id="resetFiltersBtn">RESET FILTERS</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Detail Modal -->
+    <div class="detail-modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="detail-backdrop" id="detailBackdrop"></div>
+        <div class="detail-panel">
+            <button type="button" class="detail-close" id="detailClose" aria-label="Close">&times;</button>
+            <p class="eyebrow" id="detailId"></p>
+            <h2 id="detailName"></h2>
+            <div class="detail-grid" id="detailGrid"></div>
+            <div class="detail-notes">
+                <span class="detail-label">CUSTOMER NOTES</span>
+                <p id="detailMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
